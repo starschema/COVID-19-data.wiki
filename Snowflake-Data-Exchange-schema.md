@@ -38,7 +38,7 @@ This table collates data from [the COVID Tracking Project API](https://covidtrac
 
 Reporting **differs significantly from state to state**. Reporting is in four categories – `Positive`, `Negative`, `Pending` and `Deaths`, as well as a sum total. State sources and their reporting practices are described [here](https://docs.google.com/spreadsheets/u/2/d/e/2PACX-1vRwAqp96T9sYYq2-i7Tj0pvTf6XVHjDSMIKBdZHXiCGGdNC0ypEU9NbngS8mxea55JuCFuua1MUeOj5/pubhtml#). The table is 
 
-## Table schema
+### Table schema
 
 | Column       | Type      | Comment |
 |--------------|-----------|---------|
@@ -56,3 +56,24 @@ Reporting **differs significantly from state to state**. Reporting is in four ca
 | `TOTAL` | `NUMBER` | Total of deaths, positive and negative cases |
 | `TOTAL_SINCE_PREVIOUS_DAY` | `NUMBER` | Difference of total of deaths, positive and negative cases since the previous day |
 | `LAST_UPDATED_DATE` | `TIMESTAMP_NTZ` | Date and time of last upload |
+
+
+## US healthcare provider capacity by state, 2018 (`KFF_HCP_CAPACITY`)
+
+| Table name       | Update frequency | Source             |
+|------------------|------------------|--------------------|
+| `KFF_HCP_CAPACITY`   | Single upload           | [The Kaiser Family Foundation](https://www.kff.org/health-costs/issue-brief/state-data-and-policy-actions-to-address-coronavirus/) |
+
+This table collects state-level data on hospital and community health center (CHC) capacity from the Kaiser Family Foundation's website by state. The data on hospital beds has been assembled from the KFF's special data request to the American Hospital Association and the data on CHCs originates from the [2018 survey of key health center data by the National Association of Community Health Centers](http://www.nachc.org/wp-content/uploads/2019/07/Key-Facts-By-State-2018-UDS-1.pdf). Beds per 1,000 population data includes data from community hospitals. CHCs include Federally-Qualified Health Centers (FQHCs) as long as they meet federal health center requirements _and_ receive federal grants under Section 330 of the PHS Act. The approximately 100 health centers that meet federal health center requirements but do not receive Section 330 grants are not included.
+
+### Table schema
+
+| Column       | Type      | Comment |
+|--------------|-----------|---------|
+| `COUNTRY_REGION` | `VARCHAR` | Country (United States) |
+| `PROVINCE_STATE` | `VARCHAR` | US state, territory or district (`NULL` = total US) |
+| `TOTAL_HOSPITAL_BEDS` | `NUMBER` | Total staffed hospital beds, 2018 |
+| `HOSPITAL_BEDS_PER_1000_PERSONS` | `NUMBER` | Staffed hospital beds per 1,000 persons, 2018 |
+| `TOTAL_CHCS` | Total community health centers (see note above), 2018 |
+| `CHC_SERVICE_DELIVERY_SITES` | Number of community health center delivery sites, 2018 |
+
