@@ -2,3 +2,7 @@ This document outlines the schema of the data set shared in the [Snowflake Data 
 
 # COVID-19 incidence data (`JHU_COVID_19`)
 
+| Table name | `JHU_COVID_19` |
+| Update frequency | Hourly   |
+
+
