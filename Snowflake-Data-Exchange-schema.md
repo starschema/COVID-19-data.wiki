@@ -77,3 +77,30 @@ This table collects state-level data on hospital and community health center (CH
 | `TOTAL_CHCS` | Total community health centers (see note above), 2018 |
 | `CHC_SERVICE_DELIVERY_SITES` | Number of community health center delivery sites, 2018 |
 
+
+## US public health policy actions, at time of update (`KFF_HCP_CAPACITY`)
+
+| Table name       | Update frequency | Source             |
+|------------------|------------------|--------------------|
+| `KFF_US_POLICY_ACTIONS`   | Irregular           | [The Kaiser Family Foundation](https://www.kff.org/health-costs/issue-brief/state-data-and-policy-actions-to-address-coronavirus/) |
+
+This table collects state-level data on public policy actions taken in the US from the Kaiser Family Foundation's website by state. Data is current at the time of last update (`LAST_UPDATED`).
+
+State data on insurers refers to mandated action. Where states have issued non-binding guidance or recommendations to insurers, they are not deemed to qualify. 
+
+### Table schema
+
+| Column       | Type      | Comment |
+|--------------|-----------|---------|
+| `PROVINCE_STATE` | `VARCHAR` | US state or district |
+| `EMERGENCY_DECLARATION` | `VARCHAR` | `Yes` if the state has declared a public health emergency by 17 March 2020 |
+| `WAIVE_COST_SHARING_FOR_COVID19_TESTING` | `VARCHAR` | Whether the state has taken action to waive cost sharing for COVID-19 testing, by requirement (`State Requires`), agreement (`State-Insurer Agreement`) or voluntary waiver by major insurers (`Major Insurers Will Waive`). `NULL` indicates no action. |
+| `WAIVE_COST_SHARING_FOR_COVID19_TREATMENT` | `VARCHAR` | Whether the state has taken action to waive cost sharing for COVID-19 treatment, by requirement (`State Requires`), agreement (`State-Insurer Agreement`) or voluntary waiver by major insurers (`Major Insurers Will Waive`). `NULL` indicates no action. |
+| `FREE_COST_VACCINE_WHEN_AVAILABLE` | `VARCHAR` | Whether the state has taken action to waive costs for a vaccine if/when available for COVID-19 testing, by requirement (`State Requires`), agreement (`State-Insurer Agreement`) or voluntary waiver by major insurers (`Major Insurers Will Waive`). `NULL` indicates no action. |
+| `STATE_REQUIRES_WAIVER_OF_PRIOR_AUTHORIZATION_REQUIREMENTS` | `VARCHAR` | Whether the state has taken action to waive prior authorization requirements for COVID-19 testing only (`For COVID-19 Testing`) or COVID-19 testing and treatment (`For COVID-19 Testing and Treatment`). `NULL` indicates no action. |
+| `EARLY_PRESCRIPTION_REFILLS` | `VARCHAR` | Whether the state has issued binding guidance to insurers to permit policyholders to provide for early refills, subject to limitations on controlled substances (`State Requires`). `NULL` indicates no action. |
+| `MARKETPLACE_SPECIAL_ENROLLMENT_PERIOD` | `VARCHAR` | Whether the state is deeming a special enrollment period under ACA in view of the COVID-19 outbreak (`Yes`). `NULL` indicates no action. |
+| `SECTION_1135_WAIVER` | `VARCHAR` | Whether the state has applied for a waiver under Section 1135 of the Social Security Act, allowing it to modify or suspend certain Medicare, Medicaid or CHIP requirements. Requests that have been submitted are logged as `Submitted` and approved requests are logged as `Approved`. `NULL` indicates no action. |
+| `PAID_SICK_LEAVE` | `VARCHAR` | Whether paid sick leave provisions have been proposed (`Proposed`) or enacted (`Enacted`). `NULL` indicates no action. |
+| `NOTES` | `VARCHAR` | Notes from the data originator. |
+| `LAST_UPDATED` | `VARCHAR` | Date and time of last upload. |
