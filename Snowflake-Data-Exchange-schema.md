@@ -78,7 +78,7 @@ This table collects state-level data on hospital and community health center (CH
 | `CHC_SERVICE_DELIVERY_SITES` | Number of community health center delivery sites, 2018 |
 
 
-## US public health policy actions, at time of update (`KFF_HCP_CAPACITY`)
+## US public health policy actions, at time of update (`KFF_US_POLICY_ACTIONS`)
 
 | Table name       | Update frequency | Source             |
 |------------------|------------------|--------------------|
