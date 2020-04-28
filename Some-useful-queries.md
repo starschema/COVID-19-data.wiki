@@ -78,3 +78,31 @@ FROM (SELECT STATE, COUNTRY, TO_DATE(QTS) AS QUERY_DATE, STARS, AVG(TOTAL_RATE) 
       GROUP BY COUNTRY, STATE, DATE) MOBILITY
      ON RATES.STATE = MOBILITY.STATE AND RATES.COUNTRY = MOBILITY.COUNTRY AND RATES.QUERY_DATE = MOBILITY.DATE;
 ```
+
+# CFR calculation
+
+Calculates rolling case-fatality ratio.
+
+```sql
+-- Case Fatality Ratio calculation
+-- cvcb.28APR2020: created 
+
+SELECT mortality.ISO3166_1,
+       mortality.ISO3166_2,
+       mortality.DATE,
+       morbidity.CASES,
+       mortality.DEATHS,
+       mortality.DEATHS / morbidity.CASES AS CFR
+FROM (SELECT ISO3166_1, ISO3166_2, DATE, SUM(CASES) AS CASES
+      FROM "COVID19"."PUBLIC"."JHU_COVID_19"
+      WHERE CASE_TYPE = 'Confirmed'
+        AND CASES > 0
+      GROUP BY ISO3166_1, ISO3166_2, DATE) morbidity
+         LEFT JOIN
+     (SELECT ISO3166_1, ISO3166_2, DATE, SUM(CASES) AS DEATHS
+      FROM "COVID19"."PUBLIC"."JHU_COVID_19"
+      WHERE CASE_TYPE = 'Deaths'
+      GROUP BY ISO3166_1, ISO3166_2, DATE) mortality
+     ON morbidity.ISO3166_1 = mortality.ISO3166_1 AND morbidity.ISO3166_2 = mortality.ISO3166_2 AND
+        morbidity.DATE = mortality.DATE;
+```
